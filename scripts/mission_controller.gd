@@ -50,7 +50,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var seconds_left = ceili(mission_timer.time_left)
 	
-	time_label.text = str(seconds_left)
+	time_label.text = "%02d:%02d" % [
+		floori(seconds_left / 60),
+		seconds_left % 60
+	]
 	
 	if seconds_left <= 10:
 		time_label.modulate = Color("#D96750")
@@ -60,6 +63,11 @@ func _process(_delta: float) -> void:
 	if game_state == Gamestate.PLAYING:
 		update_damage(seconds_left)
 		rescue_manager.update_npc_mood(damage_stage >=2)
+	
+	if game_state != Gamestate.PLAYING and results_panel.visible:
+		if Input.is_action_just_pressed("main_menu"):
+			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+			return
 		
 func finish_mission()->void:
 	if game_state != Gamestate.PLAYING:
@@ -98,7 +106,7 @@ func show_results() -> void:
 	else: heading="Mission Failed :<"
 	
 	results_label.text = (
-		"%s\n\n" + "NPCS rescued: %d/%d\n" + "Crashes: %d\n" + "Perfect Stops: %d\n\n" + "Press R to restart") % [
+		"%s\n\n" + "NPCS rescued: %d/%d\n" + "Crashes: %d\n" + "Perfect Stops: %d\n\n" + "Press R to restart\n" + "Press M to go to Main Menu") % [
 			heading,
 			rescue_manager.rescued_count,
 			rescue_manager.TOTAL_NPCS,

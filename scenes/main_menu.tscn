@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://d3ajivjuu6c14"]
+
+[ext_resource type="Script" uid="uid://do750pxo3bi53" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://mqo3iesl0qg5" path="res://assets/ui/title screen.png" id="1_l6cm7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4satd"]
+bg_color = Color(0.84705883, 0.6666667, 0.32156864, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d8i1c"]
+bg_color = Color(0.92156863, 0.7647059, 0.43529412, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fno4m"]
+bg_color = Color(0.7176471, 0.54509807, 0.24705882, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="MainMenu" type="Control" unique_id=1713608113]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ekxnf")
+
+[node name="background" type="TextureRect" parent="." unique_id=419079418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_l6cm7")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="menuContent" type="Control" parent="." unique_id=2076721940]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PlayButton" type="Button" parent="menuContent" unique_id=1980820757]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 598.0
+offset_right = 630.0
+offset_bottom = 718.0
+theme_override_colors/font_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_colors/font_pressed_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_colors/font_hover_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_4satd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_d8i1c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fno4m")
+text = "PLAY"
+
+[node name="instructions" type="Button" parent="menuContent" unique_id=410170069]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 754.0
+offset_right = 630.0
+offset_bottom = 859.53
+theme_override_colors/font_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_colors/font_pressed_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_colors/font_hover_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_4satd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_d8i1c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fno4m")
+text = "HOW TO PLAY"
+
+[node name="instructionsContent" type="Control" parent="." unique_id=816291278]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" type="ColorRect" parent="instructionsContent" unique_id=1985264102]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.47058824, 0.5254902, 0.5254902, 1)
+
+[node name="heading" type="Label" parent="instructionsContent" unique_id=430755917]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 65.0
+offset_right = 796.0
+offset_bottom = 202.0
+theme_override_colors/font_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_font_sizes/font_size = 100
+text = "HOW TO PLAY"
+
+[node name="objective" type="Label" parent="instructionsContent" unique_id=220840990]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 230.0
+offset_right = 1654.0
+offset_bottom = 471.0
+theme_override_colors/font_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_font_sizes/font_size = 42
+text = "The building is about to collapse!!
+
+Rescue all 11 civilians before time runs out.
+Pick them up from the assigned floor and deliever them to the ground floor."
+
+[node name="controls" type="Label" parent="instructionsContent" unique_id=599230730]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 498.0
+offset_right = 432.0
+offset_bottom = 861.0
+theme_override_colors/font_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_font_sizes/font_size = 42
+text = "CONTROLS
+
+W : Thrust up
+S : Thrust down
+Space : Brake
+R : Restart"
+
+[node name="tips" type="Label" parent="instructionsContent" unique_id=1668804596]
+layout_mode = 0
+offset_left = 890.0
+offset_top = 521.0
+offset_right = 1631.0
+offset_bottom = 836.0
+theme_override_colors/font_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_font_sizes/font_size = 36
+text = "RESCUE TIPS
+
+Your elevator can carry 4 people at once.
+Slow down near a floor to open the doors.
+Perfect stops give you 3 extra seconds!
+Avoid crashing into the ceiling and ground."
+
+[node name="back" type="Button" parent="instructionsContent" unique_id=969611781]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 892.0
+offset_right = 320.0
+offset_bottom = 997.53
+theme_override_colors/font_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_colors/font_pressed_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_colors/font_hover_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_4satd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_d8i1c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fno4m")
+text = "BACK
+"

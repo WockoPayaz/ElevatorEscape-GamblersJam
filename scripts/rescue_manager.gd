@@ -40,6 +40,10 @@ var assigned_floor: int =-1
 @export var evacuation_exit_x: float = 1750
 
 
+@export var capacity_label: Label
+@export var rescued_label: Label
+
+@export var floor_marker: Label
 
 func _ready() -> void:
 	
@@ -160,10 +164,18 @@ func update_status() -> void:
 		objective = "NPCS HEADING TO EXIT"
 	else: objective = "RESCUE FLOOR %d" % target
 	
-	rescue_label.text = "%s | Capacity: %d/%d | Rescued: %d/%d" % [
-		objective, onboard_count(), CAPACITY, rescued_count, TOTAL_NPCS
+	rescue_label.text = objective
+	
+	capacity_label.text = "Onboard: %d/%d" % [
+		onboard_count(),
+		CAPACITY
 	]
 	
+	rescued_label.text = "Rescued: %d/%d" % [
+		rescued_count,
+		TOTAL_NPCS
+	]
+	update_floor_marker(target)
 	
 func cabin_position(npc: RescueCivilian) -> Vector2:
 	return npc_container.to_local(elevator.to_global(npc.cabin_offset))
@@ -285,3 +297,15 @@ func update_npc_mood(panicking: bool) -> void:
 		
 		if npc.sprite.animation != animation_name:
 			npc.sprite.play(animation_name)
+			
+			
+func update_floor_marker(target: int) -> void:
+	if target == -1:
+		floor_marker.hide()
+		return
+	floor_marker.show()
+	floor_marker.position.y = floor_feet_y[target] -55
+	if target == 0:
+		floor_marker.text = "UNLOAD"
+	else:
+		floor_marker.text = "PICKUP"

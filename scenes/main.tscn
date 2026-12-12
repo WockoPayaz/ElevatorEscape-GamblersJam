@@ -9,6 +9,18 @@
 [ext_resource type="Script" uid="uid://djy1l80n0ff80" path="res://scripts/mission_controller.gd" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://ddqr122cx85cj" path="res://assets/map/ele_severe damage.png" id="6_choun"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4satd"]
+bg_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84705883, 0.6666667, 0.32156864, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [sub_resource type="Animation" id="Animation_choun"]
 length = 0.001
 tracks/0/type = "value"
@@ -44,6 +56,22 @@ _data = {
 &"RESET": SubResource("Animation_choun"),
 &"bonus": SubResource("Animation_ya4ey")
 }
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tipki"]
+content_margin_left = 25.0
+content_margin_top = 25.0
+content_margin_right = 25.0
+content_margin_bottom = 25.0
+bg_color = Color(0.47058824, 0.5254902, 0.5254902, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [sub_resource type="Animation" id="Animation_tipki"]
 length = 0.001
@@ -118,6 +146,17 @@ recovery_duration = 1.0
 
 [node name="NPCs" type="Node2D" parent="World" unique_id=363325135]
 z_index = 1
+
+[node name="FloorMarker" type="Label" parent="World/NPCs" unique_id=1539508983]
+offset_left = 496.0
+offset_top = 100.0
+offset_right = 671.0
+offset_bottom = 145.0
+theme_override_colors/font_color = Color(0.960524, 0.83407336, 0.61016953, 1)
+theme_override_colors/font_outline_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 28
+text = "PICKUP"
 
 [node name="damage" type="Node2D" parent="World" unique_id=1035358752]
 
@@ -235,11 +274,14 @@ offset_top = 12.0
 offset_right = 60.0
 offset_bottom = 35.0
 
-[node name="RescueManager" type="Node" parent="." unique_id=1283585617 node_paths=PackedStringArray("elevator_node", "npc_container", "rescue_label")]
+[node name="RescueManager" type="Node" parent="." unique_id=1283585617 node_paths=PackedStringArray("elevator_node", "npc_container", "rescue_label", "capacity_label", "rescued_label", "floor_marker")]
 script = ExtResource("4_jyhfs")
 elevator_node = NodePath("../World/elevator")
 npc_container = NodePath("../World/NPCs")
 rescue_label = NodePath("../RescueLabel")
+capacity_label = NodePath("../HUD/CapacityLabel")
+rescued_label = NodePath("../HUD/RescuedLabel")
+floor_marker = NodePath("../World/NPCs/FloorMarker")
 
 [node name="RescueLabel" type="Label" parent="." unique_id=793245852]
 offset_right = 40.0
@@ -266,27 +308,13 @@ one_shot = true
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1315166284]
 
-[node name="TimeLabel" type="Label" parent="HUD" unique_id=1127197232]
-offset_left = 1719.0
-offset_top = 174.0
-offset_right = 1842.0
-offset_bottom = 241.0
-theme_override_font_sizes/font_size = 48
-text = "01:00"
-horizontal_alignment = 1
-
-[node name="Resultspanel" type="PanelContainer" parent="HUD" unique_id=1820256581]
-visible = false
-offset_left = 650.0
-offset_top = 350.0
-offset_right = 1270.0
-offset_bottom = 730.0
-
-[node name="resultslabel" type="Label" parent="HUD/Resultspanel" unique_id=1483584794]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="HUDBackground" type="Panel" parent="HUD" unique_id=1415226320]
+offset_left = 1080.0
+offset_top = 12.0
+offset_right = 1900.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4satd")
 
 [node name="BonusLabel" type="Label" parent="HUD" unique_id=1947822720]
 modulate = Color(1, 1, 1, 0)
@@ -301,6 +329,54 @@ horizontal_alignment = 1
 
 [node name="BonusAnimation" type="AnimationPlayer" parent="HUD" unique_id=1115190924]
 libraries/ = SubResource("AnimationLibrary_eb6dy")
+
+[node name="TimeLabel" type="Label" parent="HUD" unique_id=1127197232]
+offset_left = 1730.0
+offset_top = 39.0
+offset_right = 1853.0
+offset_bottom = 106.0
+theme_override_font_sizes/font_size = 48
+text = "01:00"
+horizontal_alignment = 1
+
+[node name="Resultspanel" type="PanelContainer" parent="HUD" unique_id=1820256581]
+visible = false
+offset_left = 650.0
+offset_top = 350.0
+offset_right = 1270.0
+offset_bottom = 730.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tipki")
+
+[node name="resultslabel" type="Label" parent="HUD/Resultspanel" unique_id=1483584794]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RescuedLabel" type="Label" parent="HUD" unique_id=1883690320]
+offset_left = 1360.0
+offset_top = 82.0
+offset_right = 1650.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(0.65882355, 0.8235294, 0.68235296, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="CapacityLabel" type="Label" parent="HUD" unique_id=1903574763]
+offset_left = 1100.0
+offset_top = 82.0
+offset_right = 1350.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(0.9098039, 0.8745098, 0.7921569, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="RescueLabel" type="Label" parent="HUD" unique_id=891242229]
+offset_left = 1100.0
+offset_top = 20.0
+offset_right = 1680.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.84705883, 0.6666667, 0.32156864, 1)
+theme_override_font_sizes/font_size = 34
 
 [node name="worldanimation" type="AnimationPlayer" parent="." unique_id=2098429016]
 libraries/ = SubResource("AnimationLibrary_choun")
