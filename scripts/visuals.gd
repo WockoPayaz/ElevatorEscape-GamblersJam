@@ -38,11 +38,7 @@ func _ready() -> void:
 	left_brake_rest = left_brake.position.x
 	right_brake_rest = right_brake.position.x
 	
-	if elevator.thrust_direction != 0:
-		if not rocket_sound.playing:
-			rocket_sound.play()
-	else:
-		rocket_sound.stop()
+	
 
 
 func _process(delta: float) -> void:
@@ -75,6 +71,12 @@ func _process(delta: float) -> void:
 	speed_lines.modulate.a = clampf((speed - 600) / 800, 0, 1)
 	
 	update_door_visuals()
+	
+	if elevator.thrust_direction != 0:
+		if not rocket_sound.playing:
+			rocket_sound.play()
+	else:
+		rocket_sound.stop()
 	
 	
 func update_door_visuals() -> void:
