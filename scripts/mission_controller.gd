@@ -155,7 +155,7 @@ func add_bonus_time() ->void:
 	if game_state != Gamestate.PLAYING:
 		return
 	mission_timer.start(mission_timer.time_left +3)
-	$count.stop()
+	$countdown.stop()
 	countdown_started = false
 	
 	print("+3 seconds!")

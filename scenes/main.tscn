@@ -347,10 +347,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_4satd")
 
 [node name="BonusLabel" type="Label" parent="HUD" unique_id=1947822720]
 modulate = Color(1, 1, 1, 0)
-offset_left = 1585.0
-offset_top = 228.0
-offset_right = 1911.0
-offset_bottom = 278.0
+offset_left = 1221.0
+offset_top = 26.0
+offset_right = 1547.0
+offset_bottom = 76.0
 theme_override_colors/font_color = Color(0.14349025, 0.9999997, 0.12722757, 1)
 theme_override_font_sizes/font_size = 36
 text = "PERFECT STOP! +3s"
