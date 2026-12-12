@@ -214,7 +214,7 @@ func update_countdown_sound() -> void:
 		
 	var remaining := mission_timer.time_left
 	
-	if remaining <= 1 and remaining > 0:
+	if remaining <= 10 and remaining > 0:
 		if not countdown_started:
 			$countdown.play(10 - remaining)
 			countdown_started = true
