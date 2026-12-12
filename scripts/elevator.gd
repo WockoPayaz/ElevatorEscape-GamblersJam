@@ -114,6 +114,7 @@ func _physics_process(delta: float) -> void:
 		
 		if absf(velocity_y) >= crash_speed:
 			crash_count += 1
+			$CrashSound.play()
 			crashed = true
 			recovery_remaining = recovery_duration
 			thrust_direction = 0
@@ -153,6 +154,9 @@ func reset_elevator() -> void:
 	mission_active=true
 	
 	crashed= false
+	$CrashSound.stop()
+	$doorSound.stop()
+	$PerfectSound.stop()
 	
 	rescue_reset_requested.emit()
 	
@@ -203,6 +207,7 @@ func check_floor_stop() -> void:
 		
 		if last_stop_perfect:
 			perfect_stops +=1
+			$PerfectSound.play()
 			print("PERFECT STOP WOW")
 			perfect_stop_acheived.emit()
 		
@@ -223,6 +228,7 @@ func check_floor_stop() -> void:
 func start_door_cycle() -> void:
 	door_state = DoorState.OPENING
 	door_time_remaining= door_animation_time
+	$doorSound.play()
 
 func update_doors(delta: float) -> void:
 	

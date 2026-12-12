@@ -35,6 +35,8 @@ var world_rest_position: Vector2
 @export var bonus_animation: AnimationPlayer
 @export var bonus_label: Label
 
+var countdown_started: bool = false
+
 func _ready() -> void:
 	mission_timer.timeout.connect(finish_mission)
 	elevator.rescue_reset_requested.connect(start_mission)
@@ -68,6 +70,8 @@ func _process(_delta: float) -> void:
 		if Input.is_action_just_pressed("main_menu"):
 			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 			return
+			
+	update_countdown_sound()
 		
 func finish_mission()->void:
 	if game_state != Gamestate.PLAYING:
@@ -92,6 +96,9 @@ func finish_mission()->void:
 	world.position = world_rest_position
 	
 	update_damage(0)
+	$countdown.stop()
+	$crack.stop()
+	$collapse.play()
 	world_animation.play("collapse")
 		
 		
@@ -138,12 +145,18 @@ func start_mission() -> void:
 	bonus_animation.stop()
 	bonus_label.modulate.a = 0
 	
+	$countdown.stop()
+	$collapse.stop()
+	$crack.stop()
+	countdown_started = false
 
 
 func add_bonus_time() ->void:
 	if game_state != Gamestate.PLAYING:
 		return
 	mission_timer.start(mission_timer.time_left +3)
+	$count.stop()
+	countdown_started = false
 	
 	print("+3 seconds!")
 	bonus_animation.stop()
@@ -152,6 +165,7 @@ func add_bonus_time() ->void:
 	
 	
 func update_damage(seconds_left: int) -> void:
+	var previous_stage := damage_stage
 	if seconds_left <= 10:
 		damage_stage = maxi(damage_stage, 3)
 	elif seconds_left <= 20:
@@ -172,7 +186,9 @@ func update_damage(seconds_left: int) -> void:
 			world.modulate= Color("#FFE0BF")
 		3: 
 			world.modulate= Color("#FFB0A0")
-			
+	
+	if damage_stage > previous_stage:
+		$crack.play()
 
 
 
@@ -189,3 +205,19 @@ func _on_world_animation_finished(animation_name: StringName) -> void:
 	if animation_name == "collapse":
 		if game_state != Gamestate.PLAYING:
 			show_results()
+
+
+
+func update_countdown_sound() -> void:
+	if game_state != Gamestate.PLAYING:
+		return
+		
+	var remaining := mission_timer.time_left
+	
+	if remaining <= 1 and remaining > 0:
+		if not countdown_started:
+			$countdown.play(10 - remaining)
+			countdown_started = true
+	else:
+		$countdown.stop()
+		countdown_started = false

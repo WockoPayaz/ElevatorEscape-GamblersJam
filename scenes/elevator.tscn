@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://b7e2f3w7y1elw" path="res://assets/elevator/ele_right brake.png" id="7_majop"]
 [ext_resource type="Texture2D" uid="uid://b3woeqrqlkysv" path="res://assets/elevator/ele_brake effect right.png" id="8_sfyj5"]
 [ext_resource type="Texture2D" uid="uid://dyj8737272nln" path="res://assets/elevator/ele_speed lines.png" id="9_hnkag"]
+[ext_resource type="AudioStream" uid="uid://bk3y88anp76h7" path="res://assets/audio/rocket sound.mp3" id="21_cu5xf"]
 
 [node name="elevator" type="Node2D" unique_id=105015590]
 script = ExtResource("1_rtj8h")
@@ -108,3 +109,7 @@ texture = ExtResource("6_ee22d")
 [node name="rightbrake" type="Sprite2D" parent="Visuals" unique_id=1541953617]
 position = Vector2(177, 0.5)
 texture = ExtResource("7_majop")
+
+[node name="RocketSound" type="AudioStreamPlayer" parent="Visuals" unique_id=2142602208]
+stream = ExtResource("21_cu5xf")
+volume_db = -9.123

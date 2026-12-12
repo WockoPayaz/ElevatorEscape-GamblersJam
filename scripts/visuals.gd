@@ -32,9 +32,17 @@ var right_brake_rest: float
 @onready var right_door_opening = $rightdooropening
 @onready var right_door_open = $rightdooropen
 
+@onready var rocket_sound: AudioStreamPlayer = $RocketSound
+
 func _ready() -> void:
 	left_brake_rest = left_brake.position.x
 	right_brake_rest = right_brake.position.x
+	
+	if elevator.thrust_direction != 0:
+		if not rocket_sound.playing:
+			rocket_sound.play()
+	else:
+		rocket_sound.stop()
 
 
 func _process(delta: float) -> void:
